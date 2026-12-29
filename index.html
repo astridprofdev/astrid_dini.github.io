@@ -219,7 +219,7 @@
 
   <!-- Tombol Bahasa & Download PDF -->
   <div class="toolbar">
-    <button class="btn" id="lang-toggle" onclick="toggleLanguage()">🇬🇧 Switch to English</button>
+    <button class="btn" id="lang-toggle" onclick="toggleLanguage()">Switch to English</button>
     <button class="btn btn-primary" onclick="downloadPDF()">⬇ Download PDF</button>
   </div>
 
@@ -346,3 +346,50 @@
         docTitle: "Resume - Budi Santoso (EN)",
         role: "Software Engineer",
         summary_title: "Professional Summary",
+        summary_text: "Software Engineer experienced in building scalable web applications and backend services. Proficient in modern system architecture, API integration, and cloud-based development.",
+exp_title: "Work Experience",
+exp1_role: "Backend / Fullstack Developer",
+exp1_date: "Jan 2023 – Present",
+exp1_desc1: "Designed and developed RESTful APIs and microservices supporting daily business transactions.",
+exp1_desc2: "Optimized database queries, reducing overall system response latency by up to 40%.",
+exp2_role: "Junior Software Engineer",
+exp2_date: "Jul 2021 – Dec 2022",
+exp2_desc1: "Developed user interface features and integrated third-party services.",
+exp2_desc2: "Collaborated within an Agile team utilizing Git for version control and CI/CD pipelines.",
+proj_title: "Selected Projects",
+proj1_desc: "Semantic document search application powered by LLMs and a Vector Database to accelerate internal SOP lookup.",
+edu_title: "Education",
+edu1_degree: "Bachelor of Informatics Engineering",
+skills_title: "Technical Skills"
+}
+};
+let currentLang = "id";
+function setLanguage(lang) {
+currentLang = lang;
+document.documentElement.lang = lang;
+document.title = translations[lang].docTitle;
+document.getElementById("lang-toggle").textContent = translations[lang].toggleBtn;
+document.querySelectorAll("[data-i18n]").forEach((el) => {
+const key = el.getAttribute("data-i18n");
+if (translations[lang][key]) {
+el.textContent = translations[lang][key];
+}
+});
+// Simpan pilihan bahasa di URL hash agar link bisa dibagikan per bahasa (#en atau #id)
+history.replaceState(null, null, #${lang});
+}
+function toggleLanguage() {
+const nextLang = currentLang === "id" ? "en" : "id";
+setLanguage(nextLang);
+}
+function downloadPDF() {
+// Menggunakan native browser print-to-PDF agar teks tetap selectable (ATS-friendly)
+window.print();
+}
+// Deteksi hash URL saat halaman pertama kali dibuka (misal: username.github.io/#en)
+window.addEventListener("DOMContentLoaded", () => {
+const hashLang = window.location.hash.replace("#", "");
+if (hashLang === "en" || hashLang === "id") {
+setLanguage(hashLang);
+}
+});
